@@ -529,6 +529,7 @@ tr.grp td{background:var(--md-surface-container-low)!important;padding:10px 12px
 (function(){
 'use strict';
 const PRICE=250000, VAT=0.1, FEE_USD=15;
+const AEO_BRIDGE='https://diagnostic.stradigi.kr/aeo?utm_source=reviewclear&utm_medium=referral&utm_campaign=aeo_bridge&utm_content=';/* 지우기 어려운 리뷰 → 스트라디지 구글 AI SEO 안내(2026-11-16 대표 퍼널 지시, review-removal/SEO-FUNNEL.md) */
 const KAKAO='https://pf.kakao.com/_Dxidin/chat';/* 스트라디지 카카오톡 채널. 접수 완료 조건 = 이 채널로 사업자등록증 + 이메일 수신 */
 const BRAND='리뷰지우개';
 const ATTRIB=(window.rcAttrib&&window.rcAttrib())||{};
@@ -796,6 +797,7 @@ function viewStatus(r){const o=r.order,its=r.items||[];const docs=o.status==='�
   ${docs?`<div class="note warn" style="margin-top:14px"><b>접수가 아직 완료되지 않았습니다.</b> 카카오톡 채널로 ① 사업자등록증 ② 이메일 주소를 접수번호와 함께 보내주세요. 확인되면 접수 완료로 바뀌고 이메일로 안내드립니다.<div style="margin-top:10px"><a class="btn btn-filled btn-sm" href="${KAKAO}" target="_blank" rel="noopener" onclick="try{window.rcTrack&&rcTrack('kakao_click',{place:'status'})}catch(e){}">카카오톡 채널 열기</a></div></div>`:''}${cancelled?`<div class="note" style="margin-top:14px">취소된 접수입니다. 다시 진행하려면 새로 접수해 주세요.</div>`:''}
   <div class="kpis"><div class="kpi"><div class="l">접수</div><div class="v">${its.length}</div><div class="s">건</div></div><div class="kpi good"><div class="l">삭제 완료</div><div class="v">${done.length}</div><div class="s">건 · 청구 대상</div></div><div class="kpi"><div class="l">진행 중</div><div class="v">${its.filter(i=>i.status==='assigned'||i.status==='accepted'||i.status==='done_claimed').length}</div><div class="s">건 · 비용 없음</div></div><div class="kpi pink"><div class="l">청구 금액</div><div class="v">${krw(done.length*PRICE)}</div><div class="s">VAT 별도 · 청구 예정 ${unb} · 입금 대기 ${inv} · 입금 완료 ${pd}</div></div></div>
   <div class="sheet-wrap"><table class="sheet"><thead><tr><th scope="col" class="n">#</th><th scope="col" style="min-width:260px">리뷰 링크</th><th scope="col">상태</th><th scope="col" style="min-width:220px">진행</th><th scope="col" class="num">청구 (VAT 별도)</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="note info" style="margin-top:18px"><b>리뷰 관리까지 맡기고 싶다면</b> 실제 이용 후기는 구글 정책상 삭제가 어려워요. 리뷰 답글과 구글 프로필 관리로 대응할 수 있어요.<div style="margin-top:10px"><a class="btn btn-outlined btn-sm" href="${AEO_BRIDGE}status" target="_blank" rel="noopener" onclick="try{window.rcTrack&&rcTrack('bridge_click',{place:'status'})}catch(e){}">구글 프로필 관리 알아보기</a></div></div>
   <div class="sec-h"><h3>진행 이력</h3></div>
   <ul class="ev-list" style="font-size:13px">${evs.map(e=>`<li><span>${fmt(e.at)}</span>${esc(e.text)}</li>`).join('')}</ul>
   <div class="note indigo" style="margin-top:18px">삭제가 확인된 날 청구서를 보내드리고, 14일간 다시 올라오는지 확인합니다. 리뷰 삭제 실패시 0원입니다.</div>
